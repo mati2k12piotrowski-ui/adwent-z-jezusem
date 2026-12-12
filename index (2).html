@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adwent z Jezusem</title>
+<style>
+:root{color-scheme:dark;--gold:#e9c987;--ink:#f7f1ff;--muted:#cfc1dc;--panel:#29203e}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#352248,#140f24 65%);color:var(--ink);font:17px/1.6 system-ui,sans-serif;min-height:100vh}header{background:#1b142c;border-bottom:1px solid #6f5741;position:sticky;top:0;z-index:2}nav{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px}nav a{color:var(--ink);padding:8px 12px;border-radius:8px;text-decoration:none}nav a[aria-current=page],nav a:hover{background:#463054;color:var(--gold)}main{max-width:1000px;margin:auto;padding:28px 20px 60px}h1,h2,h3{font-family:Georgia,serif;color:var(--gold);line-height:1.2}h1{font-size:clamp(2.4rem,7vw,4.7rem);margin:.2em 0}h2{font-size:2rem}p{margin:.65em 0 1em}.hero{text-align:center;padding:25px 0}.star{font-size:65px;color:var(--gold);line-height:1;text-shadow:0 0 24px #d8b15d}.muted{color:var(--muted)}.calendar{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.door{min-height:110px;aspect-ratio:1.12;border:1px solid #997c51;border-radius:12px;background:linear-gradient(145deg,#39284e,#241a36);color:var(--gold);cursor:pointer;font:inherit;transition:transform .2s,background .2s;display:grid;align-content:center;justify-items:center;gap:4px}.door:hover,.door:focus-visible{transform:translateY(-3px);background:#49355e}.door strong{font: bold 2rem Georgia,serif}.door small{font-size:12px;color:var(--muted)}.door.opened{background:#42383b}.door.future{opacity:.65}.door.final{border:2px solid #e9c987}.card,dialog{background:var(--panel);border:1px solid #766044;border-radius:14px;padding:22px;margin:16px 0}.card h3{margin:.3em 0}.date{color:var(--muted);font-size:.9rem}.link,button.close{display:inline-block;background:var(--gold);color:#21162e;padding:10px 16px;border:0;border-radius:8px;text-decoration:none;font:inherit;font-weight:bold;cursor:pointer}a{color:var(--gold)}dialog{color:var(--ink);width:min(90vw,520px);margin:auto}dialog::backdrop{background:#0b0813bb}footer{text-align:center;border-top:1px solid #514361;padding:25px;color:var(--muted);font-size:14px}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}[hidden]{display:none!important}@media(max-width:680px){.calendar{grid-template-columns:repeat(3,1fr);gap:8px}.door{min-height:90px}nav a{font-size:14px;padding:5px 8px}}
+
+/* Oś historii zbawienia */
+#timeline{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);padding:12px 0 20px;row-gap:20px;isolation:isolate}
+.timeline-event::after{content:"";position:absolute;left:50%;top:0;bottom:-20px;border-left:2px dashed #b49a68;transform:translateX(-50%);z-index:-1}.timeline-event:first-child::after{top:50%}.timeline-event:last-child::after{bottom:50%}
+.timeline-event{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;position:relative}
+.timeline-event .card{margin:0;position:relative;min-width:0;overflow-wrap:anywhere;grid-row:1;grid-column:3}
+.timeline-event:nth-child(even) .card{grid-column:1}
+.timeline-dot{grid-column:2;grid-row:1;justify-self:center;width:16px;height:16px;border:3px solid #e9c987;border-radius:50%;background:#342344;box-shadow:0 0 0 5px #1e162e;z-index:1}
+.timeline-event .card::before{content:"";position:absolute;right:100%;top:50%;width:32px;border-top:1px solid #b49a68}
+.timeline-event:nth-child(even) .card::before{right:auto;left:100%}
+/* Woreczek z dodatkowymi rozważaniami */
+.extra{margin:38px auto 10px;text-align:center;max-width:620px}
+.bag-button{display:inline-flex;flex-direction:column;align-items:center;gap:8px;background:transparent;border:0;color:var(--gold);font:inherit;cursor:pointer;padding:12px;border-radius:14px}
+.bag-button svg{width:88px;height:100px;filter:drop-shadow(0 5px 12px #0e0a19);transition:transform .2s}
+.bag-button:hover svg,.bag-button:focus-visible svg{transform:translateY(-4px) rotate(-4deg)}
+.bag-button strong{font-family:Georgia,serif;font-size:1.15rem}
+.extra-list{display:grid;gap:9px;margin:12px 0;text-align:left}
+.extra-list a{display:block;border:1px solid #766044;border-radius:9px;padding:12px 16px;text-decoration:none;background:var(--panel)}
+.extra-list a:hover{background:#463054}.extra-list a small{display:block;color:var(--muted)}
+.door:disabled{cursor:not-allowed;opacity:.5;transform:none;background:linear-gradient(145deg,#39284e,#241a36)}
+@media(max-width:680px){#timeline,.timeline-event{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)}#timeline{row-gap:12px}.timeline-event:not(:last-child)::after{bottom:-12px} .timeline-event .card{padding:10px;font-size:12px;line-height:1.45} .timeline-event .card h3{font-size:15px} .timeline-event .date{font-size:11px} .timeline-event .card::before{width:15px}.timeline-dot{width:12px;height:12px;border-width:2px;box-shadow:0 0 0 3px #1e162e}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Menu główne"><a href="#adwent">Strona główna</a><a href="#historia">Historia zbawienia</a><a href="#zarty">Żarty chrześcijańskie</a><a href="#biblia">Pismo Święte</a></nav></header>
+<main>
+<section id="adwent"><div class="hero"><div class="star" aria-hidden="true">✦</div><h1>Adwent z Jezusem</h1><p class="muted">24 dni oczekiwania na narodzenie Chrystusa</p><p>Otwórz okienko i odkryj Słowo Boże.</p></div><div class="calendar" id="calendar"></div><p class="muted" id="mode"></p><div class="extra"><button class="bag-button" id="bag" type="button" aria-expanded="false" aria-controls="extraReadings"><svg viewBox="0 0 100 110" aria-hidden="true"><defs><linearGradient id="bagFill" x2="1" y2="1"><stop stop-color="#c6a16c"/><stop offset="1" stop-color="#89663d"/></linearGradient></defs><path d="M30 7 Q40 12 50 7 Q60 12 70 7 L61 29 C69 38 87 56 88 78 Q91 104 50 104 Q9 104 12 78 C13 56 31 38 39 29 Z" fill="url(#bagFill)" stroke="#e9c987" stroke-width="2"/><path d="M36 29 Q50 33 64 29 M35 33 Q50 37 65 33" stroke="#5d4029" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M64 32 Q87 31 78 43 Q68 50 64 32 L76 57 M64 32 L61 52" stroke="#e9c987" stroke-width="2" fill="none"/><path d="M50 54 V83 M38 64 H62" stroke="#f7e6be" stroke-width="4" stroke-linecap="round"/></svg><strong>Wersy, które również warto rozważyć</strong><small id="bagHint">Kliknij woreczek, aby odkryć fragmenty</small></button><div class="extra-list" id="extraReadings" hidden></div></div></section>
+<section id="historia" hidden><h2>Historia zbawienia</h2><p>Od stworzenia świata do zbawienia w Jezusie Chrystusie. Daty nieznane oznaczamy uczciwie; opis to opracowanie własne, nie cytat.</p><div id="timeline"></div><p>Źródło nauczania: <a href="https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html" target="_blank" rel="noopener">Kompendium Katechizmu Kościoła Katolickiego (Watykan)</a>.</p></section>
+<section id="zarty" hidden><h2>Żarty chrześcijańskie</h2><div class="card"><p>Już wkrótce pojawią się tutaj żarty!</p></div><!-- Tutaj możesz dodać własne żarty, np. <div class="card"><p>Treść żartu</p></div> --></section>
+<section id="biblia" hidden><h2>Pismo Święte</h2><div class="card"><h3>Biblia Tysiąclecia – wydanie V</h3><p>Przejdź do pełnego tekstu Starego i Nowego Testamentu na stronie wydania internetowego.</p><a class="link" href="https://biblia.pl/" target="_blank" rel="noopener">Czytaj całą Biblię</a></div><div class="card"><h3>Ewangelia</h3><p>Wybierz jedną z czterech Ewangelii i rozpocznij czytanie.</p><p><a href="https://biblia.pl/czytaj/Mt/1/" target="_blank" rel="noopener">Ewangelia wg św. Mateusza</a> · <a href="https://biblia.pl/czytaj/Mk/1/" target="_blank" rel="noopener">Ewangelia wg św. Marka</a> · <a href="https://biblia.pl/czytaj/Lk/1/" target="_blank" rel="noopener">Ewangelia wg św. Łukasza</a> · <a href="https://biblia.pl/czytaj/J/1/" target="_blank" rel="noopener">Ewangelia wg św. Jana</a></p></div><p class="muted">Tekst przekładu należy do Wydawnictwa Pallottinum. Ta strona prowadzi do wydania internetowego i nie powiela pełnego tekstu. <a href="https://biblia.pl/informacje-o-wydaniu/">Informacje o wydaniu</a>.</p></section>
+</main>
+<footer>Adwent z Jezusem · Wiara · Nadzieja · Miłość<br><a href="https://biblia.pl/">Biblia Tysiąclecia</a> · <a href="https://www.vatican.va/">Stolica Apostolska</a> · <a href="https://episkopat.pl/">Episkopat Polski</a></footer>
+<dialog id="window" aria-labelledby="dayTitle"><h2 id="dayTitle"></h2><p id="reflection"></p><p id="reference"></p><p><a id="reading" class="link" target="_blank" rel="noopener">Czytaj w Biblii Tysiąclecia</a></p><button class="close" id="close">Zamknij</button></dialog>
+<script>
+// [fragment, księga, rozdział, własna myśl, opcjonalny adres artykułu]
+const days = [
+  [
+    "Izajasza 41,10",
+    "Iz",
+    41,
+    "Bóg jest blisko także wtedy, gdy odczuwamy lęk."
+  ],
+  [
+    "Psalm 23",
+    "Ps",
+    23,
+    "Zaufanie Bogu w każdej sytuacji."
+  ],
+  [
+    "Jana 15,9–17",
+    "J",
+    15,
+    "Miłość Chrystusa i przykazanie wzajemnej miłości."
+  ],
+  [
+    "Jana 1,1–5",
+    "J",
+    1,
+    "Słowo Boże i światło, które rozświetla ciemność."
+  ],
+  [
+    "Poczytaj o Mikołaju, by być gotowym na jutro",
+    null,
+    null,
+    "Poznaj św. Mikołaja, biskupa Miry, i jego przykład dobroci.",
+    "https://www.vaticannews.va/pl/kosciol/news/2025-12/swiety-mikolaj-historia-prawdziwa.html"
+  ],
+  [
+    "Marka 6,1–4",
+    "Mk",
+    6,
+    "Jezus spotyka się z niedowierzaniem w swojej rodzinnej miejscowości."
+  ],
+  [
+    "Rzymian 8,31–39",
+    "Rz",
+    8,
+    "Nic nie może oddzielić nas od miłości Boga w Chrystusie."
+  ],
+  [
+    "Marka 10,46–52",
+    "Mk",
+    10,
+    "Wiara i wytrwała prośba Bartymeusza."
+  ],
+  [
+    "Psalm 104",
+    "Ps",
+    104,
+    "Wdzięczność za piękno i bogactwo stworzenia."
+  ],
+  [
+    "Marka 1,16–20",
+    "Mk",
+    1,
+    "Jezus powołuje pierwszych uczniów."
+  ],
+  [
+    "Marka 4,35–41",
+    "Mk",
+    4,
+    "Zaufanie Jezusowi pośród życiowych burz."
+  ],
+  [
+    "Łukasza 1,26–38",
+    "Lk",
+    1,
+    "Maryja z wiarą odpowiada na Boże wezwanie."
+  ],
+  [
+    "Marka 10,13–16",
+    "Mk",
+    10,
+    "Jezus przyjmuje dzieci i uczy nas prostoty serca."
+  ],
+  [
+    "Łukasza 2,8–20",
+    "Lk",
+    2,
+    "Pasterze otrzymują radosną wieść o narodzeniu Jezusa."
+  ],
+  [
+    "Jana 3,16–18",
+    "J",
+    3,
+    "Miłość Boga do świata objawiona w Jego Synu."
+  ],
+  [
+    "Poczytaj o św. Franciszku z Asyżu",
+    null,
+    null,
+    "Poznaj przykład pokory, pokoju i umiłowania stworzenia.",
+    "https://www.vaticannews.va/pl/kosciol/news/2023-10/patron-dnia-sw-franciszek-z-asyzu-pierwszy-stygmatyk.html"
+  ],
+  [
+    "Mateusza 14,22–33",
+    "Mt",
+    14,
+    "Piotr uczy się zaufania Jezusowi."
+  ],
+  [
+    "Psalm 119,105",
+    "Ps",
+    119,
+    "Słowo Boże pomaga nam wybierać drogę życia."
+  ],
+  [
+    "Mateusza 1,18–25",
+    "Mt",
+    1,
+    "Józef odpowiada z wiarą na Boże wezwanie."
+  ],
+  [
+    "Ezechiela 36,26–28",
+    "Ez",
+    36,
+    "Bóg obiecuje odnowę serca i ducha."
+  ],
+  [
+    "Łukasza 1,39–56",
+    "Lk",
+    1,
+    "Nawiedzenie Elżbiety i pieśń uwielbienia Maryi."
+  ],
+  [
+    "Filipian 2,5–11",
+    "Flp",
+    2,
+    "Pokora Jezusa i Jego wywyższenie."
+  ],
+  [
+    "Mateusza 2,1–12",
+    "Mt",
+    2,
+    "Mędrcy szukają Jezusa i oddają Mu pokłon."
+  ],
+  [
+    "Łukasza 2,1–20",
+    "Lk",
+    2,
+    "Narodzenie Jezusa Chrystusa w Betlejem."
+  ]
+];
+const extraReadings = [
+  [
+    "Mateusza 18,21–22",
+    "Mt",
+    18,
+    "Przebaczenie"
+  ],
+  [
+    "Przysłów 24,16",
+    "Prz",
+    24,
+    "Podnoszenie się po upadku"
+  ],
+  [
+    "Psalm 1",
+    "Ps",
+    1,
+    "Droga sprawiedliwego"
+  ],
+  [
+    "Jana 13,12–15",
+    "J",
+    13,
+    "Pokorna służba"
+  ],
+  [
+    "Galatów 6,9",
+    "Gal",
+    6,
+    "Wytrwałość w czynieniu dobra"
+  ],
+  [
+    "Przysłów 17,17",
+    "Prz",
+    17,
+    "Przyjaźń"
+  ],
+  [
+    "Przysłów 16,3",
+    "Prz",
+    16,
+    "Powierzenie Bogu swoich dzieł"
+  ],
+  [
+    "Mateusza 11,28–30",
+    "Mt",
+    11,
+    "Odpoczynek w Chrystusie"
+  ]
+];
+const history = [
+['Stworzenie świata','Początek – bez daty historycznej','Rdz 1,1','Rdz',1,'Bóg stwarza świat i powołuje człowieka do życia w jedności z Nim.'],
+['Upadek człowieka i obietnica zbawienia','Bez ustalonej daty','Rdz 3,15','Rdz',3,'Grzech zrywa pierwotną harmonię, lecz Bóg daje człowiekowi nadzieję zbawienia.'],
+['Przymierze z Noem','Bez ustalonej daty','Rdz 9,8–17','Rdz',9,'Bóg zawiera przymierze z Noem i jego potomstwem.'],
+['Powołanie Abrahama','Epoka patriarchów – dokładny rok nieznany','Rdz 12,1–3','Rdz',12,'Abraham odpowiada na wezwanie Boga i otrzymuje obietnicę błogosławieństwa.'],
+['Wyjście z Egiptu','Dokładna data sporna','Wj 14,21–31','Wj',14,'Bóg wyzwala Izraelitów z niewoli.'],
+['Przymierze na Synaju','Dokładna data sporna','Wj 20,1–17','Wj',20,'Bóg przekazuje swojemu ludowi przykazania.'],
+['Zapowiedź Emmanuela','VIII w. przed Chr. – epoka Izajasza','Iz 7,14','Iz',7,'Chrześcijanie odczytują zapowiedź Emmanuela w świetle przyjścia Jezusa.'],
+['Zwiastowanie','U schyłku okresu przed Chr. – dokładny rok nieznany','Łk 1,26–38','Lk',1,'Maryja przyjmuje Boże wezwanie do macierzyństwa.'],
+['Narodzenie Jezusa','U schyłku okresu przed Chr. – dokładny rok nieznany','Łk 2,1–20','Lk',2,'Syn Boży przychodzi na świat jako człowiek.'],
+['Śmierć Jezusa na krzyżu','I w. po Chr. – dokładny rok dyskutowany','J 19,28–30','J',19,'Chrystus oddaje życie za zbawienie ludzi.'],
+['Zmartwychwstanie','I w. po Chr. – po śmierci Jezusa','Łk 24,1–12','Lk',24,'Jezus zmartwychwstaje, zwyciężając śmierć.'],
+['Zesłanie Ducha Świętego','I w. po Chr. – Pięćdziesiątnica po zmartwychwstaniu','Dz 2,1–4','Dz',2,'Duch Święty zstępuje na uczniów i uzdalnia ich do głoszenia Ewangelii.']
+];
+const url=(book,chapter)=>`https://biblia.pl/czytaj/${book}/${chapter}/`;
+function polishDate(now=new Date()){
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Warsaw',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now).map(x=>[x.type,x.value]));
+  return {month:Number(parts.month),day:Number(parts.day),year:parts.year};
+}
+function available(d,date=polishDate()){return date.month===12 && d<=date.day;}
+let opened=[],savedYear='';
+function loadOpened(year){if(savedYear===year)return; savedYear=year; opened=[];try{const stored=JSON.parse(localStorage.getItem('adwent-'+year)||'[]');if(Array.isArray(stored))opened=stored;}catch{}}
+const calendar=document.querySelector('#calendar'), modal=document.querySelector('#window');
+function showDay(d){
+  const date=polishDate(); if(!available(d,date)){renderCalendar();return;}
+  loadOpened(date.year);const item=days[d-1], saint=Boolean(item[4]);
+  document.querySelector('#dayTitle').textContent=d+' grudnia';
+  document.querySelector('#reflection').textContent=item[3]+' (myśl do rozważenia)';
+  document.querySelector('#reference').textContent=item[0]+(saint?'':' · Biblia Tysiąclecia, wyd. V');
+  const a=document.querySelector('#reading');a.href=saint?item[4]:url(item[1],item[2]);a.textContent=saint?'Czytaj w Vatican News':'Czytaj w Biblii Tysiąclecia';
+  if(!opened.includes(d)){opened.push(d);try{localStorage.setItem('adwent-'+date.year,JSON.stringify(opened));}catch{}}
+  updateDoors();modal.showModal();
+}
+function updateDoors(){const date=polishDate();loadOpened(date.year);calendar.querySelectorAll('button').forEach((b,i)=>{const d=i+1,allowed=available(d,date);b.disabled=!allowed;b.classList.toggle('future',!allowed);b.classList.toggle('opened',allowed&&opened.includes(d));b.querySelector('small').textContent=!allowed?'Jeszcze nie':opened.includes(d)?'Otworzono':'Otwórz';b.title=allowed?'Otwórz okienko':`Dostępne od ${d} grudnia`;});}
+function renderCalendar(){calendar.replaceChildren();days.forEach((_,i)=>{const d=i+1,b=document.createElement('button');b.type='button';b.className='door'+(d===24?' final':'');b.innerHTML=`<span aria-hidden="true">${d===24?'✦':d%3===0?'✧':'✷'}</span><strong>${d}</strong><small></small>`;b.setAttribute('aria-label',d+' grudnia');b.addEventListener('click',()=>showDay(d));calendar.append(b);});updateDoors();}
+renderCalendar();setInterval(updateDoors,30000);window.addEventListener('focus',updateDoors);
+document.querySelector('#mode').textContent='Okienka są dostępne od wskazanego dnia grudnia do końca miesiąca (czas polski).';
+document.querySelector('#close').addEventListener('click',()=>modal.close());
+const bag=document.querySelector('#bag'), extraList=document.querySelector('#extraReadings');
+extraReadings.forEach(([ref,book,chapter,theme])=>{const a=document.createElement('a');a.href=url(book,chapter);a.target='_blank';a.rel='noopener';const strong=document.createElement('strong');strong.textContent=ref;const small=document.createElement('small');small.textContent=theme+' · Biblia Tysiąclecia';a.append(strong,small);extraList.append(a);});
+bag.addEventListener('click',()=>{const show=extraList.hidden;extraList.hidden=!show;bag.setAttribute('aria-expanded',String(show));document.querySelector('#bagHint').textContent=show?'Kliknij ponownie, aby zamknąć woreczek':'Kliknij woreczek, aby odkryć fragmenty';});
+history.forEach(([title,date,ref,book,chapter,desc])=>{const el=document.createElement('article');el.className='card';const dt=document.createElement('div');dt.className='date';dt.textContent=date;const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=desc;const a=document.createElement('a');a.textContent=ref+' – czytaj w Biblii Tysiąclecia';a.href=url(book,chapter);a.target='_blank';a.rel='noopener';el.append(dt,h,p,a);const event=document.createElement('div');event.className='timeline-event';const dot=document.createElement('span');dot.className='timeline-dot';dot.setAttribute('aria-hidden','true');event.append(el,dot);document.querySelector('#timeline').append(event);});
+function route(){const ids=['adwent','historia','zarty','biblia'];const id=ids.includes(location.hash.slice(1))?location.hash.slice(1):'adwent';ids.forEach(x=>document.getElementById(x).hidden=x!==id);document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});window.scrollTo(0,0);}window.addEventListener('hashchange',route);route();
+</script>
+</body></html>
